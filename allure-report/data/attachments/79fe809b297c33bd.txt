@@ -1,0 +1,16 @@
+
+[17:26:54] 发起请求: GET https://jpetstore.aspectran.com/catalog/searchProducts
+请求参数(params): {'searchKeyword': 'fish'}
+[17:26:55] 响应状态码: 200
+响应内容前200字符: 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script>
+        (() => {
+            const getStoredTheme = () => localStorage.getItem('theme');
+            const getPrefer

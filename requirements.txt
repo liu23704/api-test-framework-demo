@@ -1,0 +1,10 @@
+pytest
+requests
+pyyaml
+loguru
+deepdiff
+jsonschema
+allure-pytest
+pytest-xdist
+faker
+selenium

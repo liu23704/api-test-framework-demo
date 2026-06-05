@@ -1,21 +1,35 @@
-- name: "正常登录"
-  url: "/post"
+- name: "登录成功"
+  url: "/account/signon"
+  method: "POST"
+  content_type: "form"
   data:
-    username: "test"
-    password: "123"
+    username: "liu123"
+    password: "123456"
   expected_status: 200
-  expected_text: "json"
+  expected_text: "Welcome"   # 登录成功后的页面包含 Welcome
 
-- name: "密码错误"
-  url: "/post"
+- name: "登录失败（错误密码）"
+  url: "/account/signon"
+  method: "POST"
+  content_type: "form"
   data:
-    username: "test"
-    password: "wrong"
+    username: "liu123"
+    password: "wrongpassword"
   expected_status: 200
-  expected_text: "password"      # httpbin.org/post 会回显你发送的字段，所以可能不会返回 "error"，我们就检查响应中包含 "wrong" 字符串（实际响应的 json 里会有 password 字段的值 "wrong"） 
+  expected_text: "Invalid username or password"
 
-- name: "请求体为空"
-  url: "/post"
-  data: {}                     # 空字典，表示不发送任何 JSON 数据
+- name: "搜索存在的商品（fish）"
+  url: "/catalog/searchProducts"
+  method: "GET"
+  params:
+    keyword: "fish"
   expected_status: 200
-  expected_text: "{}"          # httpbin 返回的 json 字段应该是空对象
+  expected_text: "FI-SW-01"   # 鱼的商品ID
+
+- name: "搜索不存在的商品（pig）"
+  url: "/catalog/searchProducts"
+  method: "GET"
+  params:
+    keyword: "pig"
+  expected_status: 200
+  expected_text: "No results found."

@@ -1,0 +1,2 @@
+GET https://jpetstore.aspectran.com/catalog/searchProducts
+Params: {'searchKeyword': 'fish'}
